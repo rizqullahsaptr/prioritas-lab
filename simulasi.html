@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="id" data-buttons="pill" data-motion>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Simulasi prioritas penanganan gangguan komputer laboratorium dengan Fuzzy Mamdani.">
+  <title>Prioritas Lab | Fuzzy Mamdani</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="assets/motion/motion.css">
+  <script defer src="mamdani.js"></script>
+  <script defer src="motion.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body class="app-page">
+  <a class="skip-link" href="#utama">Langsung ke isi</a>
+  <div class="app-top">
+    <header class="shell masthead">
+      <a class="brand" href="index.html"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i></span>Prioritas Lab</a>
+      <nav aria-label="Navigasi utama"><a href="index.html">Beranda</a><a href="#model">Model Mamdani</a></nav>
+    </header>
+  </div>
+  <main class="shell" id="utama" tabindex="-1">
+    <div class="intro">
+      <div><h1>Antrean lab</h1><p>Kasus simulasi, dari skor tertinggi.</p></div>
+      <button type="button" id="new-case" class="primary btn btn--primary" hidden>Tambah kasus</button>
+    </div>
+    <noscript><p>Aktifkan JavaScript di peramban untuk menghitung skor dan menampilkan simulasi.</p></noscript>
+    <div class="workspace" id="workspace" hidden>
+      <section class="ledger" aria-labelledby="queue-title">
+        <div class="section-head">
+          <div>
+            <h2 id="queue-title">Kasus</h2>
+            <p>Pilih kasus untuk melihat alasan di balik skornya.</p>
+          </div>
+        </div>
+        <ol id="queue" aria-label="Kasus simulasi, urutan skor tertinggi"></ol>
+        <p class="queue-note">Perubahan kasus berlaku selama halaman ini terbuka.</p>
+      </section>
+      <dialog id="case-dialog" aria-labelledby="form-title">
+        <form id="case-form" novalidate>
+          <h2 id="form-title">Edit kasus</h2>
+          <div class="fields">
+            <label for="case-name" class="whole">Nama kasus
+              <input type="text" id="case-name" maxlength="48" required autocomplete="off" placeholder="Contoh: Lab C">
+            </label>
+            <label for="computers">Komputer terdampak
+              <input type="number" id="computers" min="1" max="30" step="1" required aria-describedby="computers-hint">
+              <span class="hint" id="computers-hint">1 sampai 30 unit, bilangan bulat</span>
+            </label>
+            <label for="hours">Waktu menuju praktikum
+              <input type="number" id="hours" min="0" max="48" step="any" required aria-describedby="hours-hint">
+              <span class="hint" id="hours-hint">0 sampai 48 jam lagi, boleh desimal</span>
+            </label>
+          </div>
+          <p class="error" id="form-error" role="alert" hidden></p>
+          <div class="form-actions">
+            <button type="submit" class="primary btn btn--primary" id="submit-case">Hitung ulang</button>
+            <button type="button" id="cancel-new" class="secondary btn btn--secondary">Batal</button>
+          </div>
+        </form>
+      </dialog>
+      <section class="readout" aria-labelledby="result-title">
+        <div class="section-head">
+          <div><p class="hint" id="result-rank"></p><h2 id="result-title"><span id="result-case"></span></h2></div>
+          <button type="button" id="edit-case" class="secondary btn btn--secondary">Edit kasus</button>
+        </div>
+        <div id="result-content">
+          <div class="score-line">
+            <div><p class="hint">Skor prioritas</p><p class="score"><output id="score" aria-live="off"></output><span> / 100</span></p></div>
+            <p class="hint" id="rule-count"></p>
+          </div>
+          <div class="lane" aria-hidden="true"><i id="score-meter"></i></div>
+          <section class="rules" aria-labelledby="rules-title">
+            <h3 id="rules-title">Kenapa skornya begitu?</h3>
+            <ol id="active-rules" aria-label="Aturan yang berpengaruh"></ol>
+          </section>
+          <details class="fuzzification">
+            <summary>Kurva dan hitungan Mamdani</summary>
+            <div class="disclosure-body">
+              <figure>
+                <figcaption>Kurva hasil inferensi</figcaption>
+                <canvas id="aggregate-chart" role="img" aria-label="Grafik kurva agregasi prioritas dan posisi centroid"></canvas>
+                <p class="hint">Garis putus-putus menunjukkan centroid, yaitu skor akhir.</p>
+              </figure>
+              <div id="degree-values"></div>
+              <p id="centroid-values"></p>
+            </div>
+          </details>
+        </div>
+      </section>
+      <section class="model" id="model" aria-labelledby="model-title">
+        <h2 id="model-title">Model Mamdani</h2>
+        <p>Fuzzifikasi, AND dan implikasi MIN, agregasi MAX, lalu centroid dengan interval 0,1 poin.</p>
+        <details id="membership-detail">
+          <summary>Grafik fungsi keanggotaan</summary>
+          <div class="disclosure-body model-charts" id="model-charts"></div>
+        </details>
+        <details>
+          <summary>Basis sembilan aturan</summary>
+          <div class="disclosure-body">
+            <table id="rule-matrix">
+              <caption>Isi sel menunjukkan kategori prioritas.</caption>
+              <thead><tr><th scope="col">Unit</th><th scope="col">Masih lama</th><th scope="col">Dekat</th><th scope="col">Segera</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+    </div>
+    <p id="status" class="sr-only" role="status"></p>
+    <footer class="site-foot"><span>Prioritas Lab</span><span>Kasus dan parameter merupakan asumsi simulasi.</span></footer>
+  </main>
+</body>
+</html>

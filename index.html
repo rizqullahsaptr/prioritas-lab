@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="id" data-type="software" data-buttons="pill" data-motion>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Bandingkan prioritas gangguan komputer menjelang praktikum dengan Fuzzy Mamdani.">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta property="og:title" content="Prioritas Lab">
+  <meta property="og:description" content="Simulasi antrean gangguan komputer sebelum praktikum.">
+  <title>Prioritas Lab</title>
+  <link rel="stylesheet" href="style.css">
+  <meta name="theme-color" content="#f8f9f8">
+  <link rel="stylesheet" href="assets/motion/motion.css">
+  <script>
+    if (location.protocol === 'file:') {
+      document.documentElement.classList.add('offline-opening');
+    } else {
+      document.documentElement.classList.add('m-enter');
+      setTimeout(() => document.documentElement.classList.add('m-enter-done'), 700);
+      import('./assets/motion/motion.js').catch(() => document.documentElement.classList.add('m-enter-done'));
+    }
+  </script>
+  <script defer src="mamdani.js"></script>
+  <script defer src="motion.js"></script>
+  <script defer src="landing.js"></script>
+</head>
+<body class="landing-page">
+  <header class="shell masthead nav">
+    <a class="skip-link" href="#utama">Langsung ke isi</a>
+    <a class="brand" href="index.html"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i></span>Prioritas Lab</a>
+    <nav aria-label="Navigasi utama"><a href="simulasi.html#model">Fuzzy Mamdani</a></nav>
+  </header>
+  <main id="utama" tabindex="-1">
+    <section class="hero" aria-labelledby="landing-title" data-enter>
+      <div class="shell wrap">
+        <div class="hero-text">
+          <div class="pitch">
+          <h1 id="landing-title">Lab mana yang didahulukan?</h1>
+          <p>Bandingkan 2 laporan gangguan dari jumlah komputer terdampak dan sisa waktu sebelum praktikum.</p>
+          </div>
+          <div class="hero-demo">
+          <div class="comparison app-frame" role="group" aria-labelledby="compare-title" data-ui data-visual data-enter-media>
+            <div class="compare-head">
+              <strong id="compare-title">Antrean simulasi</strong>
+              <div class="scenario">
+                <p id="scenario-title">Praktikum Lab A mulai dalam</p>
+                <div class="time-switch" id="time-switch" role="group" aria-labelledby="scenario-title" hidden>
+                  <button class="btn" type="button" data-hours="24" aria-pressed="true">24 jam</button>
+                  <button class="btn" type="button" data-hours="1" aria-pressed="false">1 jam</button>
+                </div>
+              </div>
+            </div>
+            <ol class="scores" id="sample-queue" aria-label="Urutan kasus simulasi berdasarkan skor">
+              <li class="score-entry" id="lab-b">
+                <span class="sample-rank" aria-hidden="true">1</span>
+                <span class="case-label"><strong>Lab B</strong><small>3 unit, 1 jam lagi</small></span>
+                <span class="lane" aria-hidden="true"><i style="--fill:.5"></i></span>
+                <output aria-live="off">50,00</output>
+              </li>
+              <li class="score-entry" id="lab-a">
+                <span class="sample-rank" aria-hidden="true">2</span>
+                <span class="case-label"><strong>Lab A</strong><small id="sample-a-input">8 unit, 24 jam lagi</small></span>
+                <span class="lane" aria-hidden="true"><i style="--fill:.1759"></i></span>
+                <output aria-live="off">17,59</output>
+              </li>
+            </ol>
+            <p class="compare-caption" id="sample-status" role="status">Lab B di urutan pertama.</p>
+            <noscript><p>Aktifkan JavaScript untuk membandingkan skor.</p></noscript>
+          </div>
+          <a class="primary btn btn--primary" id="launch" href="simulasi.html">Buka simulasi</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

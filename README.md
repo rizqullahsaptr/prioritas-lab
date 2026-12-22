@@ -1,11 +1,21 @@
-# Prioritas penanganan gangguan komputer laboratorium
+# Prioritas Lab
 
-Proyek Pengganti UAS Artificial Intelligence, Kelas A  
-Teknik Informatika, UIN Maulana Malik Ibrahim Malang
+Simulasi antrean perbaikan komputer dengan **Fuzzy Mamdani**. Aplikasi menghitung skor prioritas dari jumlah komputer terdampak dan waktu menuju praktikum.
+
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/screens/prioritas-phone.jpg">
+  <img width="100%" src="docs/screens/prioritas-showcase.jpg" alt="Saat praktikum Lab A semakin dekat, skornya naik dari 17,59 menjadi 62,08 dan melampaui Lab B.">
+</picture>
+
+**Layar aplikasi dengan kasus simulasi** · [24 jam](docs/screens/awal-desktop.png) · [1 jam](docs/screens/ubah-hp.png) · [Antrean dan aturan aktif](docs/screens/antrean-desktop.png)
+
+## Kapan urutan antrean berubah?
+
+Delapan komputer di Lab A bermasalah, sementara di Lab B hanya tiga. Lab B didahulukan karena praktikumnya mulai satu jam lagi. Kalau jadwal Lab A dimajukan dari 24 jam menjadi satu jam lagi, skornya naik dari **17,59** ke **62,08**, melewati Lab B yang mendapat **50,00**.
 
 ## Menjalankan program
 
-Ekstrak ZIP, lalu buka `index.html` dengan Chrome atau Edge. Aplikasi memakai HTML, CSS, dan JavaScript. Perhitungan dilakukan di peramban dan bisa dijalankan offline.
+Unduh dan ekstrak ZIP repositori ini, lalu buka `index.html` dengan Chrome atau Edge. Aplikasi memakai HTML, CSS, dan JavaScript. Perhitungan dilakukan di peramban dan bisa dijalankan offline.
 
 1. Di beranda, pilih **24 jam** atau **1 jam** untuk melihat perubahan urutan dua kasus contoh.
 2. Klik **Buka simulasi**. Skenario yang dipilih ikut terbawa ke antrean.
@@ -14,7 +24,7 @@ Ekstrak ZIP, lalu buka `index.html` dengan Chrome atau Edge. Aplikasi memakai HT
 
 Antrean memakai skor sebelum pembulatan dan mempertahankan urutan masuk untuk skor yang sama. Perubahan kasus berlangsung selama halaman terbuka.
 
-## Rancangan metode
+## Cara menghitung skor
 
 | Variabel | Rentang | Fungsi keanggotaan |
 |---|---|---|
@@ -61,3 +71,8 @@ Uji aplikasi lokal di Chrome mencakup pengurutan awal, edit, tambah, batal, inpu
 - `motion.js` menangani transisi angka. Aset antarmuka TasteSkill dengan lisensi MIT disertakan di `assets/motion/`. Lisensinya tersedia di `TASTESKILL-LICENSE.txt`.
 
 Rancangan studi kasus, skenario, dan angka parameter dibuat untuk proyek ini. [Dokumentasi proses inferensi fuzzy MathWorks](https://www.mathworks.com/help/fuzzy/fuzzy-inference-process.html) dapat dipakai untuk mempelajari istilah metode.
+
+## Konteks proyek
+
+Proyek Pengganti UAS Artificial Intelligence, Kelas A
+Teknik Informatika, UIN Maulana Malik Ibrahim Malang
